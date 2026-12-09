@@ -2,6 +2,15 @@
 
 All notable changes to the Dialect CLI are tracked here.
 
+## 1.8.0
+
+### Added — `plural_hash`
+
+A structural error for any `plural` or `selectordinal` branch that writes an
+unquoted `#`, in the source or in any locale. ICU reads `#` as the formatted
+count, but Flutter's `gen-l10n` prints the character, so `one{# mot}` showed
+"# mot" in the app. Write the plural's own placeholder (`{count}`).
+
 ## 1.7.0
 
 The app is adding Korean and Spanish slice by slice. With both in

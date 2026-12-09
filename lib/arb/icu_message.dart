@@ -81,6 +81,39 @@ class IcuMessage {
     return result;
   }
 
+  /// `var/branch` for every branch of a `plural` or `selectordinal` expression
+  /// that writes an unquoted `#`, in source order.
+  ///
+  /// ICU's `#` stands for the formatted count, but Flutter's `gen-l10n` does
+  /// not substitute it: it prints the character. The branch has to write the
+  /// plural's own placeholder instead.
+  static List<String> pluralHashBranches(String message) {
+    final found = <String>[];
+    _walk(message, (expr) {
+      if (expr.type != 'plural' && expr.type != 'selectordinal') return;
+      for (final branch in expr.branches!) {
+        if (_hasUnquotedHash(branch.body)) {
+          found.add('${expr.varName}/${branch.name}');
+        }
+      }
+    });
+    return found;
+  }
+
+  static bool _hasUnquotedHash(String s) {
+    var i = 0;
+    while (i < s.length) {
+      final ch = s.codeUnitAt(i);
+      if (ch == _apos) {
+        i = _skipQuotedRun(s, i);
+        continue;
+      }
+      if (ch == _hash) return true;
+      i++;
+    }
+    return false;
+  }
+
   /// True if [message] contains any ICU expression (`{name}` or
   /// `{var, …, …}`). False for plain strings (no `{}` at all, or only
   /// escaped braces).

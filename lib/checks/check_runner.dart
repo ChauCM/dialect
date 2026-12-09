@@ -18,6 +18,7 @@ import 'structural/output_drift.dart';
 import 'structural/placeholder_match.dart';
 import 'structural/placeholder_role.dart';
 import 'structural/plural_categories.dart';
+import 'structural/plural_hash.dart';
 import 'structural/tag_balance.dart';
 import 'structural/toolchain_version.dart';
 
@@ -36,6 +37,7 @@ const List<Rule> structuralRules = [
   PlaceholderMatchRule(),
   PlaceholderRoleRule(),
   PluralCategoriesRule(),
+  PluralHashRule(),
   TagBalanceRule(),
   EmptyValuesRule(),
   OrphanMetadataRule(),
